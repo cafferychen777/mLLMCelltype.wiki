@@ -869,20 +869,22 @@ This image likely showcases visualizations related to cell type prediction and u
 
 ## Overall Architecture and Data Flow
 
-The R and Python scripts work together to provide a comprehensive assessment of cell type prediction uncertainty. The R scripts focus on internal consistency among different prediction methods, while the Python script compares predictions to external ground truth.
+The uncertainty surrounding cell type predictions is assessed using components in both R and Python. The R scripts (`check_consensus.R`, `print_consensus_summary.R`) evaluate the consistency *among* different annotation methods applied to the same dataset. They calculate consensus metrics and generate summary reports. Concurrently, the Python script (`compare.py`) focuses on external validation by comparing a set of predictions against a known ground truth dataset, calculating standard performance metrics like accuracy and F1-score. Visualizations often integrate results from both consensus analysis and ground truth comparison.
 
 ```mermaid
 graph TD
-    A[Cell Type Annotations (Multiple Methods)] --> B(check_consensus.R)
+    A[Cell Type Annotations (Multiple Methods)] --> B(R: check_consensus.R)
     B --> C[Consensus Metrics]
-    C --> D(print_consensus_summary.R)
+    C --> D(R: print_consensus_summary.R)
     D --> E[Consensus Summary Report]
-    F[Cell Type Predictions] --> G(compare.py)
+
+    F[Cell Type Predictions] --> G(Python: compare.py)
     H[Ground Truth Cell Types] --> G
     G --> I[Comparison Metrics (Accuracy, F1-score)]
-    E --> J[mLLMCelltype_visualization.png]
+
+    E --> J[Visualization (e.g., mLLMCelltype_visualization.png)]
     I --> J
-    J --> K[Visualization of Results]
+    J --> K[Final Visualization of Results]
 ```
 
 ## Setup and Usage Instructions
