@@ -113,7 +113,7 @@ graph TD
     C --> D[mLLM Model]
     D --> E{Cell Type Prediction}
     E --> F[Output: Predicted Cell Types]
-
+```
 
 ---
 
@@ -272,7 +272,6 @@ graph TD
 ## Usage Instructions
 
 Refer to the `README.md` file for detailed usage instructions and examples. The basic workflow involves loading data in R (Seurat object), passing it to the Python module, running the mLLM model, and then retrieving the results back into R.
-
 
 ---
 
@@ -493,7 +492,7 @@ sequenceDiagram
     annotations <- list(annotation1, annotation2)
     consensus <- build_consensus(annotations)
     print(consensus)
-    
+    ```
 
 ---
 
@@ -753,7 +752,6 @@ graph TD
 4.  **OpenAI API/Cohere API:** External LLM APIs.
 5.  **LLM Response:** The response from the LLM.
 
-
 ---
 
 <a id='page-5'></a>
@@ -898,7 +896,6 @@ graph TD
 ## Component Relationships
 
 The `check_consensus.R` and `print_consensus_summary.R` scripts are closely related, with the latter relying on the output of the former. The `compare.py` script operates independently, comparing predictions to ground truth. All components contribute to understanding the uncertainty associated with cell type predictions.
-
 
 ---
 
@@ -1058,7 +1055,4 @@ graph TD
     H -- Yes --> I[Close Issue];
     H -- No --> J[Further Investigation/Discussion];
     J --> G;
-
-
----
-
+```
