@@ -873,16 +873,16 @@ The uncertainty surrounding cell type predictions is assessed using components i
 
 ```mermaid
 graph TD
-    A[Cell Type Annotations (Multiple Methods)] --> B(R: check_consensus.R)
+    A[Annotations] --> B(R: check_consensus.R)
     B --> C[Consensus Metrics]
     C --> D(R: print_consensus_summary.R)
     D --> E[Consensus Summary Report]
 
     F[Cell Type Predictions] --> G(Python: compare.py)
     H[Ground Truth Cell Types] --> G
-    G --> I[Comparison Metrics (Accuracy, F1-score)]
+    G --> I[Comparison Metrics]
 
-    E --> J[Visualization (e.g., mLLMCelltype_visualization.png)]
+    E --> J[Visualization]
     I --> J
     J --> K[Final Visualization of Results]
 ```
